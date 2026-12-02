@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.caliberfoundry/b2b-website-contact-enricher-mcp",
   "title": "B2B Website Contact, MX-Email & Tech-Stack Enricher",
-  "description": "Zero-browser company domain enricher extracting MX-verified emails, social profiles, llms.txt status, and marketing/CMS tech stack.",
+  "description": "Enrich B2B domains with MX-verified emails, socials, llms.txt & tech stack.",
   "version": "1.0.0",
   "websiteUrl": "https://apify.com/caliberfoundry/b2b-website-contact-enricher-mcp",
   "repository": {
