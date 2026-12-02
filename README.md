@@ -1,5 +1,7 @@
 # B2B Website Contact, MX-Email & Tech-Stack Enricher (Batch + Standby MCP)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-b2b-website-contact-enricher-mcp-esnea8)](https://m8ven.ai/mcp/caliberfoundry/b2b-website-contact-enricher-mcp?s=readme)
+
 Turn raw company domains from Google Maps, Crunchbase, or outbound CSV lists into **structured B2B contact intelligence, verified DNS MX mail status, social profiles, `/llms.txt` readiness, and marketing/CMS tech stack** without browser overhead.
 
 Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a fast **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://caliberfoundry--b2b-website-contact-enricher-mcp.apify.actor/mcp`.
