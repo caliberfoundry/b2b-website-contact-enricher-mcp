@@ -1,6 +1,7 @@
 # Website Email Finder, B2B Contact & Tech-Stack Extractor (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-b2b-website-contact-enricher-mcp-esnea8)](https://m8ven.ai/mcp/caliberfoundry/b2b-website-contact-enricher-mcp?s=readme)
+[![caliberfoundry/b2b-website-contact-enricher-mcp MCP server](https://glama.ai/mcp/servers/caliberfoundry/b2b-website-contact-enricher-mcp/badges/score.svg)](https://glama.ai/mcp/servers/caliberfoundry/b2b-website-contact-enricher-mcp)
 
 B2B Website Email Finder, DNS MX Validator & Company Tech-Stack Scraper. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
