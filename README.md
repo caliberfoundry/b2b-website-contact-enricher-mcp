@@ -86,3 +86,25 @@ Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
 - **How fast is enrichment?** Direct HTTP + DNS MX resolution typically finishes in 300-900ms per domain.
 - **Local CLI Skill ($19.00 on Agensi):** [https://www.agensi.io/skills/b2b-website-contact-enricher](https://www.agensi.io/skills/b2b-website-contact-enricher)
 - **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)
+
+## Self-Hosted & Local stdio Mode (Glama / Claude Desktop / Cursor)
+
+Running without Apify runtime environment variables automatically starts standard MCP `stdio` transport:
+
+```json
+{
+  "mcpServers": {
+    "b2b-website-contact-enricher-mcp": {
+      "command": "node",
+      "args": ["dist/src/main.js", "--stdio"]
+    }
+  }
+}
+```
+
+Or run via Docker directly over `stdio` or standalone HTTP (`--http`, `PORT=8080`):
+
+```bash
+docker build -t caliberfoundry/b2b-website-contact-enricher-mcp .
+docker run -i --rm caliberfoundry/b2b-website-contact-enricher-mcp
+```
