@@ -1,0 +1,44 @@
+{
+  "title": "B2B Website Contact, MX-Email & Tech-Stack Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains or Website URLs",
+      "type": "array",
+      "description": "One or more public company domains or website URLs to enrich (for example apify.com, https://caliberfoundry.com).",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 200,
+      "default": ["apify.com", "caliberfoundry.com"],
+      "prefill": ["apify.com", "caliberfoundry.com"]
+    },
+    "crawlContactPages": {
+      "title": "Check Subpages (/contact, /about, /privacy)",
+      "type": "boolean",
+      "description": "In addition to the homepage, fetch common contact/legal/about pages to maximize public email discovery.",
+      "default": true
+    },
+    "verifyMx": {
+      "title": "Verify DNS MX Records",
+      "type": "boolean",
+      "description": "Check live DNS MX records for each target domain and discovered email domain.",
+      "default": true
+    },
+    "checkLlmsTxt": {
+      "title": "Check /llms.txt AI-Readiness",
+      "type": "boolean",
+      "description": "Probe /llms.txt on each domain to score AI-agent discoverability.",
+      "default": true
+    },
+    "timeoutMs": {
+      "title": "HTTP Timeout per Request (ms)",
+      "type": "integer",
+      "description": "Per-page HTTP timeout in milliseconds.",
+      "default": 8000,
+      "minimum": 1000,
+      "maximum": 30000
+    }
+  },
+  "required": ["domains"]
+}

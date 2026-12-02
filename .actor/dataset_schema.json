@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string" },
+      "finalUrl": { "type": "string" },
+      "httpStatus": { "type": ["integer", "null"] },
+      "title": { "type": ["string", "null"] },
+      "description": { "type": ["string", "null"] },
+      "emails": { "type": "array" },
+      "primaryEmail": { "type": ["string", "null"] },
+      "mxValid": { "type": "boolean" },
+      "mxRecords": { "type": "array" },
+      "phones": { "type": "array" },
+      "socials": { "type": "object" },
+      "techStack": { "type": "array" },
+      "hasLlmsTxt": { "type": "boolean" },
+      "pagesScanned": { "type": "integer" },
+      "error": { "type": ["string", "null"] },
+      "enrichedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "B2B Contact & Tech-Stack Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "primaryEmail",
+          "mxValid",
+          "techStack",
+          "hasLlmsTxt",
+          "socials.linkedin",
+          "phones",
+          "title",
+          "pagesScanned"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "primaryEmail": { "label": "Primary Email", "format": "text" },
+          "mxValid": { "label": "MX Valid", "format": "boolean" },
+          "techStack": { "label": "Tech Stack", "format": "array" },
+          "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+          "socials.linkedin": { "label": "LinkedIn", "format": "link" },
+          "phones": { "label": "Phones", "format": "array" },
+          "title": { "label": "Site Title", "format": "text" },
+          "pagesScanned": { "label": "Pages", "format": "number" }
+        }
+      }
+    }
+  }
+}

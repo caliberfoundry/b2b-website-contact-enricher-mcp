@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-website-contact-enricher-mcp",
+  "title": "B2B Website Contact, MX-Email & Tech-Stack Enricher",
+  "description": "Zero-browser B2B domain enricher extracting public contact emails with DNS MX verification, social profiles, phone numbers, llms.txt presence, and CMS/SaaS tech stack.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./web_server_schema.json",
+  "defaultMemoryMbytes": 512,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  }
+}

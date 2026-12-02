@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Domain Enrichment Results",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Enriched B2B Leads Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@caliberfoundry/apify-b2b-website-contact-enricher-mcp",
+  "version": "1.0.0",
+  "description": "Apify Store Server Actor & Batch Actor: enriches B2B company domains with verified MX emails, phone numbers, social links, llms.txt readiness, and tech stack detection (Shopify, WordPress, HubSpot, Klaviyo, Stripe) with Standby /mcp support.",
+  "type": "module",
+  "main": "dist/src/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/src/main.js",
+    "dev": "tsx src/main.ts",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "author": "Caliber Foundry <engineering@caliberfoundry.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "apify": "^3.8.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
