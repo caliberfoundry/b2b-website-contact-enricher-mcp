@@ -6,39 +6,47 @@
     "domains": {
       "title": "Company Domains or Website URLs",
       "type": "array",
-      "description": "One or more public company domains or website URLs to enrich (for example apify.com, https://caliberfoundry.com).",
+      "description": "List of public company domains or URLs to enrich (e.g. [\"caliberfoundry.com\", \"stripe.com\"]).",
       "editor": "stringList",
       "minItems": 1,
       "maxItems": 200,
-      "default": ["apify.com", "caliberfoundry.com"],
-      "prefill": ["apify.com", "caliberfoundry.com"]
+      "default": [
+        "apify.com",
+        "caliberfoundry.com"
+      ],
+      "prefill": [
+        "apify.com",
+        "caliberfoundry.com"
+      ]
     },
     "crawlContactPages": {
       "title": "Check Subpages (/contact, /about, /privacy)",
       "type": "boolean",
-      "description": "In addition to the homepage, fetch common contact/legal/about pages to maximize public email discovery.",
+      "description": "Also fetch /contact, /about, and /privacy pages on the same domain to capture buried emails.",
       "default": true
     },
     "verifyMx": {
       "title": "Verify DNS MX Records",
       "type": "boolean",
-      "description": "Check live DNS MX records for each target domain and discovered email domain.",
+      "description": "Run live DNS MX lookups (`mxValid`) to verify each domain accepts email.",
       "default": true
     },
     "checkLlmsTxt": {
       "title": "Check /llms.txt AI-Readiness",
       "type": "boolean",
-      "description": "Probe /llms.txt on each domain to score AI-agent discoverability.",
+      "description": "Probe `/llms.txt` to detect AI search/agent documentation readiness.",
       "default": true
     },
     "timeoutMs": {
       "title": "HTTP Timeout per Request (ms)",
       "type": "integer",
-      "description": "Per-page HTTP timeout in milliseconds.",
+      "description": "Per-HTTP request timeout in milliseconds (1000-30000).",
       "default": 8000,
       "minimum": 1000,
       "maximum": 30000
     }
   },
-  "required": ["domains"]
+  "required": [
+    "domains"
+  ]
 }

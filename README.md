@@ -1,24 +1,87 @@
-# B2B Website Contact, MX-Email & Tech-Stack Enricher (Batch + Standby MCP)
+# Website Email Finder, B2B Contact & Tech-Stack Extractor (MCP)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/caliberfoundry-b2b-website-contact-enricher-mcp-esnea8)](https://m8ven.ai/mcp/caliberfoundry/b2b-website-contact-enricher-mcp?s=readme)
 
-Turn raw company domains from Google Maps, Crunchbase, or outbound CSV lists into **structured B2B contact intelligence, verified DNS MX mail status, social profiles, `/llms.txt` readiness, and marketing/CMS tech stack** without browser overhead.
+B2B Website Email Finder, DNS MX Validator & Company Tech-Stack Scraper. Built by **Caliber Foundry** (`https://caliberfoundry.com/`) with dual **Apify Batch Actor** + real-time **Apify Standby Server Actor (`/mcp`)** support, **Pay-Per-Event** billing (`$0` start fee), and RFC 6890 SSRF protection.
 
-Built by **Caliber Foundry** (`https://caliberfoundry.com/`). Works both as a fast **Apify Batch Actor** and as a real-time **Apify Server Actor (`/mcp`)** via `https://caliberfoundry--b2b-website-contact-enricher-mcp.apify.actor/mcp`.
+---
 
-## What This Actor Extracts Per Domain
+## For AI Agents (MCP & Dynamic Tool Discovery)
 
-1. **Public Emails + Role Classification:** Scans homepage + `/contact` + `/about` + `/privacy` (filtering out image asset false positives like `@2x.png`), marks role-based inboxes (`engineering@`, `sales@`, `hello@`, `support@`), and verifies **DNS MX records** via `dns.resolveMx`.
-2. **Social Profiles & Phones:** Extracts LinkedIn company/personal URLs, X/Twitter, GitHub, Instagram, Facebook, YouTube, and international phone numbers (`tel:` + visible formatted text).
-3. **Tech-Stack Fingerprints:** Detects Shopify, WooCommerce, WordPress, Webflow, Next.js, HubSpot, Klaviyo, Google Analytics 4, Google Tag Manager, Meta Pixel, Stripe, Intercom, and Cloudflare.
-4. **AI-Readiness (`/llms.txt`):** Checks whether the company publishes `/llms.txt` for AI coding agents and LLM discovery.
-5. **Standby MCP Server (`/mcp`):** Exposes `enrich_company_domain` and `detect_website_tech_stack`.
+- **When to call this Actor / MCP server:**
+- Turn raw website URLs from Google Maps or outbound CSVs into verified business emails, LinkedIn URLs, and phone numbers.
+- Check live DNS MX records (`mxValid`) before feeding domains into outbound email sequences.
+- Detect CMS, analytics, chat, payment, and `/llms.txt` readiness across target B2B accounts.
+- **Why choose this over browser scrapers:** Pure HTTP + Node `dns.resolveMx` runs in <1s per domain without Chromium costs, fake scraped emails, or SSRF exposure.
+- **Key-Value Store summary:** Inspect `SUMMARY` for run-level totals and diagnostics; full structured records live in the default **Dataset**.
 
-## Pricing (Pay-Per-Event)
+| MCP Tool Name | Purpose |
+| :--- | :--- |
+| `enrich_company_domain` | Extracts emails, DNS MX validity, socials, phones, llms.txt, and tech stack for a domain |
+| `detect_website_tech_stack` | Fast homepage HTML/header tech-stack and /llms.txt fingerprint check |
 
-| Tier | `domain-enriched` Price | Per 1,000 Domains |
-| :--- | :--- | :--- |
-| Free | `$0.003` | `$3.00` |
-| Starter (Bronze) | `$0.0027` | `$2.70` |
-| Scale (Silver) | `$0.0024` | `$2.40` |
-| Business (Gold) | `$0.0021` | `$2.10` |
+## Example Input JSON
+
+```json
+{
+  "domains": [
+    "caliberfoundry.com"
+  ],
+  "crawlContactPages": true,
+  "verifyMx": true,
+  "checkLlmsTxt": true
+}
+```
+
+## Example Output JSON
+
+```json
+{
+  "domain": "caliberfoundry.com",
+  "primaryEmail": "engineering@caliberfoundry.com",
+  "mxValid": true,
+  "techStack": [
+    "Schema.org JSON-LD",
+    "Cloudflare / Static CDN"
+  ],
+  "hasLlmsTxt": true,
+  "socials": {
+    "github": "https://github.com/caliberfoundry",
+    "twitter": "https://x.com/CaliberFoundry"
+  },
+  "pagesScanned": 2
+}
+```
+
+## Pay-Per-Event Pricing & Apify Store Discounts
+
+Zero monthly rental and zero actor start fee. Pay strictly per delivered unit:
+
+| Charge Event | Free Tier | Per 1,000 Units | Bronze (-10%) | Silver (-20%) | Gold (-30%) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `domain-enriched` (Primary) | $0.003 | $3.00 / 1,000 | $2.70 | $2.40 | $2.10 |
+
+## Connect via Streamable HTTP MCP
+
+Point Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client at:
+
+```json
+{
+  "mcpServers": {
+    "b2b-website-contact-enricher-mcp": {
+      "type": "streamable-http",
+      "url": "https://caliberfoundry--b2b-website-contact-enricher-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+## FAQ & Companion CLI Skill
+
+- **Does this guess private personal emails?** No. Only public emails published on the domain homepage, `/contact`, `/about`, or `/privacy` are extracted and checked against DNS MX records.
+- **How fast is enrichment?** Direct HTTP + DNS MX resolution typically finishes in 300-900ms per domain.
+- **Local CLI Skill ($19.00 on Agensi):** [https://www.agensi.io/skills/b2b-website-contact-enricher](https://www.agensi.io/skills/b2b-website-contact-enricher)
+- **Full Caliber Foundry MCP Catalog:** [https://caliberfoundry.com/mcp/](https://caliberfoundry.com/mcp/)

@@ -20,7 +20,7 @@ export function createEnricherMcpServer(options?: McpServerOptions): McpServer {
     'enrich_company_domain',
     {
       title: 'Enrich B2B Company Domain (Emails + MX + Socials + Stack)',
-      description: 'Extracts public contact emails with DNS MX verification, phone numbers, social links, llms.txt presence, and CMS/marketing tech stack.',
+      description: 'Use when prospecting B2B websites from a domain or URL. Scans homepage + /contact + /about + /privacy via SSRF-safe HTTP to extract public emails, live DNS MX records, phone numbers, social links, /llms.txt, and tech stack.',
       inputSchema: {
         domain: z.string().min(3).describe('Public company domain or URL (e.g. caliberfoundry.com).'),
         crawlContactPages: z.boolean().optional().default(true).describe('Also check /contact, /about, and /privacy.'),
@@ -58,7 +58,7 @@ export function createEnricherMcpServer(options?: McpServerOptions): McpServer {
     'detect_website_tech_stack',
     {
       title: 'Detect Website Tech Stack & AI Readiness',
-      description: 'Probes homepage HTML/headers and /llms.txt for CMS, e-commerce, analytics, payment, and AI-discovery signals.',
+      description: 'Use when quickly fingerprinting a website CMS, analytics, payment provider, and /llms.txt AI readiness without running full contact-page crawling.',
       inputSchema: {
         domain: z.string().min(3).describe('Public domain or URL to inspect.'),
       },

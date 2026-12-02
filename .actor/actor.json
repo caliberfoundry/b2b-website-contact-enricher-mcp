@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "b2b-website-contact-enricher-mcp",
-  "title": "B2B Website Contact, MX-Email & Tech-Stack Enricher",
-  "description": "Zero-browser B2B domain enricher extracting public contact emails with DNS MX verification, social profiles, phone numbers, llms.txt presence, and CMS/SaaS tech stack.",
+  "title": "Website Email Finder, B2B Contact & Tech-Stack Extractor (MCP)",
+  "description": "Extract public business emails with live DNS MX validation, social profiles (LinkedIn/X/GitHub), phone numbers, /llms.txt presence, and 13 MarTech/CMS fingerprints from company domains. Zero browser overhead, RFC 6890 SSRF safe, Standby /mcp.",
   "version": "1.0",
   "buildTag": "latest",
   "usesStandbyMode": true,
